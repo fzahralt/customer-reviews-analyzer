@@ -1,3 +1,7 @@
+<img width="216" height="68" alt="image" src="https://github.com/user-attachments/assets/56498080-af10-4f79-920a-577abe40b62d" />
+<img width="730" height="502" alt="image" src="https://github.com/user-attachments/assets/0a65cdcd-8db3-4eb1-9a20-d83be7a74769" />
+<img width="1280" height="667" alt="image" src="https://github.com/user-attachments/assets/ca952820-97d4-4f8c-bd33-484396b6b980" />
+
 # Sentra — Customer Reviews Sentiment Analyzer
 
 A premium, animated customer-feedback dashboard powered by a local Hugging Face Transformers model. The frontend is a responsive Flask-served web app; the model runs on your machine. No OpenAI key, Hugging Face API key, or hosted inference service is required.
