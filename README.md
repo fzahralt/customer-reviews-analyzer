@@ -4,60 +4,122 @@
 
 # Sentra — Customer Reviews Sentiment Analyzer
 
-A premium, animated customer-feedback dashboard powered by a local Hugging Face Transformers model. The frontend is a responsive Flask-served web app; the model runs on your machine. No OpenAI key, Hugging Face API key, or hosted inference service is required.
+A premium, animated customer-feedback dashboard powered by a locally running Hugging Face Transformers model. Sentra is a responsive web application built with Flask, Python, and modern frontend technologies to analyze customer reviews and identify positive, negative, and neutral sentiment.
 
 ## Features
 
-- Single-review sentiment analysis (positive, negative, neutral)
-- CSV batch analysis (up to 500 rows, max 8 MB)
-- Sentiment KPIs, distribution chart, review table, search, and filters
-- Confidence score for each model prediction
-- Local browser persistence for analyzed reviews
-- Responsive dark interface with subtle motion and reduced-motion support
-- Demo sample data to preview the interface before running the model
+- **Single-Review Analysis:** Analyze individual customer reviews and classify sentiment as positive, negative, or neutral.
+- **CSV Batch Analysis:** Analyze up to 500 customer reviews per upload (maximum file size: 8 MB).
+- **Interactive Dashboard:** View sentiment KPIs, distribution charts, and review statistics.
+- **Confidence Scores:** Display model prediction scores for each review.
+- **Review Management:** Search, filter, and explore analyzed customer feedback.
+- **Local Persistence:** Store analyzed review results in browser local storage.
+- **Responsive Interface:** Modern dark-themed dashboard with smooth animations and reduced-motion support.
+- **Demo Data:** Explore the dashboard using sample customer reviews before running your own analysis.
+
+## Technologies Used
+
+- Python
+- Flask
+- Hugging Face Transformers
+- PyTorch
+- Natural Language Processing (NLP)
+- Machine Learning
+- JavaScript
+- HTML5
+- CSS3
 
 ## Requirements
 
 - Windows 10/11, macOS, or Linux
 - Python 3.10 or newer recommended
-- Internet connection for the first model download (the model is cached locally afterward)
-- Enough disk space for PyTorch and the model weights
+- Internet connection for the initial model download
+- Sufficient disk space for PyTorch and model weights
 
-## Setup on Windows (PowerShell)
+## Installation & Setup
 
-```powershell
-cd "C:\Users\Dell 5580\Desktop\customer-reviews-analyzer"
-python -m venv env
-.\env\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
-python app.py
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/fzahralt/customer-reviews-analyzer.git
+cd customer-reviews-analyzer
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+### 2. Create a virtual environment
 
-If PowerShell blocks activation, use Command Prompt instead:
+```powershell
+python -m venv env
+```
+
+### 3. Activate the environment
+
+**Windows PowerShell:**
+
+```powershell
+.\env\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, use Command Prompt:
 
 ```cmd
 env\Scripts\activate.bat
 ```
 
-## Run your existing project folder
+**macOS / Linux:**
 
-If you already have a virtual environment, activate it and install the new requirements:
+```bash
+source env/bin/activate
+```
 
-```powershell
-.\env\Scripts\Activate.ps1
-pip install -r requirements.txt
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Configure environment variables
+
+If needed, create a local `.env` file using `.env.example` as a reference.
+
+Keep your `.env` file private and never upload credentials or API keys to GitHub.
+
+### 6. Run the application
+
+```bash
 python app.py
 ```
 
-Run `python app.py` rather than `python main.py` for the web dashboard. Your previous terminal-based `main.py` can remain in the project, but this web application starts from `app.py`.
+### 7. Open the dashboard
 
-## CSV format
+Visit:
 
-Your CSV must have a header named `review`, `text`, `comment`, `content`, or `feedback`.
+**http://127.0.0.1:5000**
+
+Keep the terminal running while using the application.
+
+## Run an Existing Project
+
+If you already have the project and a virtual environment:
+
+```powershell
+.\env\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
+```
+
+The web dashboard starts through `app.py`.
+
+## CSV Format
+
+Your CSV file must contain a column with one of the following headers:
+
+- `review`
+- `text`
+- `comment`
+- `content`
+- `feedback`
+
+Example:
 
 ```csv
 review
@@ -66,32 +128,52 @@ review
 "It works as expected. Nothing particularly special."
 ```
 
-A ready-to-use example is included as `sample_reviews.csv`.
+A sample dataset is included in the repository as `sample_reviews.csv`.
 
-## Model details and limitations
+## Model Details & Limitations
 
-Default model: `typeform/distilbert-base-uncased-mnli`.
+**Default Model:** `typeform/distilbert-base-uncased-mnli`
 
-This is a zero-shot classification model. It selects the best-fitting label from positive, negative, and neutral customer-review labels. Its confidence score is a model score, not a calibrated probability or guarantee of correctness. Very short comments, sarcasm, slang, mixed opinions, and domain-specific language can be difficult to classify reliably. The app rejects blank and extremely short reviews, but this is only basic input validation, not a way to guarantee sentiment accuracy.
+Sentra uses a zero-shot classification model to categorize customer feedback into three sentiment classes:
 
-You can change the model by setting `SENTIMENT_MODEL` in `.env` to another compatible Hugging Face zero-shot classification model.
+- Positive
+- Negative
+- Neutral
 
-## Privacy
+The model selects the best-fitting sentiment label without requiring a separately trained customer-review classification dataset.
 
-The Flask server runs on your computer and sends inference requests to the locally loaded model. The review text is not sent to OpenAI. The first model download requires internet access. The browser stores analyzed review results in its local storage on this device.
+The confidence score represents the model's prediction score. It is not a calibrated probability or a guarantee of correctness.
 
-## Project structure
+Very short comments, sarcasm, slang, mixed opinions, and domain-specific language may affect classification accuracy.
+
+The application also performs basic input validation to reject blank and extremely short reviews.
+
+You can change the model by setting `SENTIMENT_MODEL` in your local `.env` configuration to another compatible Hugging Face zero-shot classification model.
+
+## Privacy & Data Handling
+
+- Sentiment inference runs locally using the downloaded Hugging Face model.
+- Customer review text is processed by the locally loaded model.
+- Review text is not sent to OpenAI.
+- Internet access is required for the initial model download.
+- Analyzed review results are stored in the browser's local storage on the user's device.
+- No personal API keys, passwords, or private credentials should be committed to this repository.
+
+## Project Structure
 
 ```text
 customer-reviews-analyzer/
+│
 ├── app.py
-├── main.py                  # optional previous terminal version, if you add it
 ├── requirements.txt
+├── README.md
 ├── .env.example
 ├── .gitignore
 ├── sample_reviews.csv
+│
 ├── templates/
 │   └── index.html
+│
 └── static/
     ├── app.js
     ├── styles.css
@@ -100,7 +182,38 @@ customer-reviews-analyzer/
 
 ## Troubleshooting
 
-- **`ModuleNotFoundError: No module named 'flask'`**: activate `env`, then run `pip install -r requirements.txt`.
-- **First analysis is slow**: the model loads on the first request and may download weights. Later requests reuse the loaded model.
-- **Hugging Face symlink warning on Windows**: this is a cache efficiency warning, not a fatal error. The model can still download and run.
-- **Browser says it cannot connect**: keep the terminal running and open `http://127.0.0.1:5000`.
+**Flask module not found**
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**First analysis is slow**
+
+The model may need to download its weights and initialize during the first run. Subsequent predictions can reuse the loaded model.
+
+**Hugging Face symlink warning on Windows**
+
+This is generally a cache-efficiency warning and does not necessarily prevent the model from working.
+
+**Browser cannot connect**
+
+- Make sure the Flask server is running.
+- Check that port 5000 is available.
+- Open `http://127.0.0.1:5000`.
+
+## Future Improvements
+
+- Multilingual sentiment analysis.
+- Aspect-based sentiment analysis.
+- Advanced customer feedback insights.
+- Exportable analysis reports.
+- Historical sentiment trends and analytics.
+
+## Author
+
+**FZahralt**
+
+GitHub: [@fzahralt](https://github.com/fzahralt)
+
+Developed with ❤️ by FZahralt.
